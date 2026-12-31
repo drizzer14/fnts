@@ -1,6 +1,20 @@
 import sut from '../src/lens/set'
 
 describe('set', () => {
+  it('sets a top-level property without changing the source', () => {
+    const source = { a: 1, b: 2 }
+
+    expect(sut(source, 'a', 5)).toEqual({ a: 5, b: 2 })
+    expect(source).toEqual({ a: 1, b: 2 })
+  })
+
+  it('sets an element of a top-level array', () => {
+    const source = [10, 20]
+
+    expect(sut(source)('0', 99)).toEqual([99, 20])
+    expect(source).toEqual([10, 20])
+  })
+
   describe('when setting a property', () => {
     it('should return source copy with modified value', () => {
       const source = { a: { b: { c: 1 } } }
