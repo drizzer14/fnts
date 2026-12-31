@@ -122,7 +122,7 @@ function setter<
 
   let result = structuredClone(source)
 
-  if (length === 0) {
+  if (length === 1) {
     result[path as keyof Source] = value as Source[keyof Source]
   }
 
